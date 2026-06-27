@@ -13,8 +13,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
 				end
 			})
 		end
-
-		--
 	end -- end callback
 })
-
+vim.cmd("set completeopt+=noselect")
