@@ -10,3 +10,11 @@ vim.diagnostic.config({
 	update_in_insert = false,
 	severity_sort = true,
 })
+
+vim.keymap.set("n", "<leader>qe", function()
+	vim.diagnostic.setqflist({
+		severity = {
+			min = vim.diagnostic.severity.WARN,
+		},
+	})
+end, { desc = "Send LSP warnings/errors to quickfix" })

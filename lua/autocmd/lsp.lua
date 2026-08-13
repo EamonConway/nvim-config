@@ -13,6 +13,19 @@ vim.api.nvim_create_autocmd('LspAttach', {
 				end
 			})
 		end
-	end -- end callback
+
+		vim.api.nvim_create_autocmd("BufWritePost",
+			{
+				buffer = args.buf,
+				callback = function()
+					vim.diagnostic.setqflist({
+						severity = {
+							min = vim.diagnostic.severity.WARN,
+						},
+					})
+				end -- end callback
+			})
+	end
 })
+
 vim.cmd("set completeopt+=noselect")
